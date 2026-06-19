@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    input[type="checkbox"] { margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <table>
+    <tr>
+      <th>Day</th>
+      <th>Date</th>
+      <th>Task</th>
+      <th>Done</th>
+    </tr>
+    <tr>
+      <td>Monday</td>
+      <td>2026-06-23</td>
+      <td>Finish project proposal</td>
+      <td><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>2026-06-24</td>
+      <td>Call client</td>
+      <td><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Wednesday</td>
+      <td>2026-06-25</td>
+      <td>Review documents</td>
+      <td><input type="checkbox"></td>
+    </tr>
+  </table>
+</body>
+</html>

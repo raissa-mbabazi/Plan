@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">Daily To-Do Planner</p>
+        <h1>Plan your day, track the date, and tick tasks off when they’re done.</h1>
+        <p class="intro">Choose a day and date, add everything you want to do, then click a weekday to see its details and tasks.</p>
+      </div>
+      <div class="today-chip" id="todayChip"></div>
+    </section>
+
+    <section class="panel calendar-panel">
+      <div class="calendar-header">
+        <div>
+          <p class="eyebrow">Calendar Home</p>
+          <h2>Pick a date</h2>
+        </div>
+        <div class="calendar-controls">
+          <button id="prevMonthButton" type="button" class="secondary-button">Prev</button>
+          <div id="monthLabel" class="selected-day-chip"></div>
+          <div id="selectedDayChip" class="selected-day-chip"></div>
+          <button id="nextMonthButton" type="button" class="secondary-button">Next</button>
+        </div>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+        <span>Sun</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+      <p class="calendar-hint">1. Click a date on the calendar. 2. Fill the task box. 3. Save it, then check it off later.</p>
+    </section>
+
+    <section class="planner-grid">
+      <form id="taskForm" class="panel form-panel">
+        <h2 id="formTitle">Add a task</h2>
+        <label>
+          Day
+          <select id="dayInput" required></select>
+        </label>
+        <label>
+          Date
+          <input id="dateInput" type="date" required>
+        </label>
+        <label>
+          Task
+          <textarea id="taskInput" rows="4" placeholder="Example: Finish homework, gym, call mum" required></textarea>
+        </label>
+        <div class="form-row">
+          <label>
+            Repeat
+            <select id="recurrenceType">
+              <option value="none">Once</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </label>
+          <label>
+            Every
+            <input id="recurrenceEvery" type="number" min="1" step="1" value="1">
+          </label>
+          <label>
+            Times
+            <input id="recurrenceCount" type="number" min="1" step="1" value="1">
+          </label>
+        </div>
+        <button type="submit">Add to plan</button>
+        <button id="cancelEditButton" type="button" class="secondary-button hidden">Cancel edit</button>
+      </form>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <div>
+            <h2 id="listTitle">Day details</h2>
+            <p id="taskCount">0 tasks saved</p>
+          </div>
+          <div class="header-actions">
+            <button id="activeViewButton" type="button" class="secondary-button active-action">Active</button>
+            <button id="archiveViewButton" type="button" class="secondary-button">Archive</button>
+            <button id="refreshButton" type="button" class="secondary-button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="view-grid">
+          <section id="activePane">
+            <h3 id="completedHeading">Completed</h3>
+            <div id="completedList" class="task-list"></div>
+          </section>
+          <section id="upcomingPane">
+            <h3 id="upcomingHeading">Upcoming</h3>
+            <div id="upcomingList" class="task-list"></div>
+          </section>
+        </div>
+
+        <section id="archivePane" class="archive-pane hidden">
+          <div class="archive-pane-header">
+            <div>
+              <h3 id="archiveHeading">Archive</h3>
+              <p id="archiveCount">0 archived tasks</p>
+            </div>
+            <div class="archive-search">
+              <label>
+                Search archive by date
+                <input id="archiveDateInput" type="date">
+              </label>
+              <button id="clearArchiveSearchButton" type="button" class="secondary-button">Clear</button>
+            </div>
+          </div>
+          <p class="archive-note">Expired tasks are moved here automatically at the end of the day.</p>
+          <div id="archiveList" class="task-list"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
